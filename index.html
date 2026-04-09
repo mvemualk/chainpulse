@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainPulse — Live Crypto Tracker</title>
+  <meta name="description" content="Real-time crypto tracker. Top 50 coins, live prices, 7-day sparklines, whale signals and more." />
+  <meta property="og:title" content="ChainPulse — Live Crypto Tracker" />
+  <meta property="og:description" content="Track the top 50 cryptos with live prices, 24h changes, and 7-day charts." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">CHAIN<span>PULSE</span></div>
+      <div class="header-right">
+        <div class="live-badge"><span class="dot"></span>LIVE</div>
+        <button class="icon-btn" id="refresh-btn" title="Refresh data">↻</button>
+      </div>
+    </header>
+
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Market Cap</div>
+        <div class="stat-value" id="total-mcap">—</div>
+        <div class="stat-sub" id="mcap-change">Loading…</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">24h Volume</div>
+        <div class="stat-value" id="total-vol">—</div>
+        <div class="stat-sub muted">Global</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">BTC Dominance</div>
+        <div class="stat-value" id="btc-dom">—</div>
+        <div class="stat-sub muted">Of total market</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Coins</div>
+        <div class="stat-value" id="active-coins">—</div>
+        <div class="stat-sub muted">Tracked</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="all">All Coins</button>
+        <button class="tab" data-tab="gainers">🔥 Gainers</button>
+        <button class="tab" data-tab="losers">📉 Losers</button>
+        <button class="tab" data-tab="large">Large Cap</button>
+      </div>
+      <input class="search" id="search" type="text" placeholder="Search coin or symbol…" />
+    </div>
+
+    <div id="table-wrap">
+      <div class="loading"><div class="spinner"></div><p>Fetching live market data…</p></div>
+    </div>
+
+    <footer>
+      <span>Data from <a href="https://coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · Auto-refreshes every 60s</span>
+      <span id="last-updated"></span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
